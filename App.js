@@ -1,20 +1,39 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from "expo-status-bar";
+import {
+  StyleSheet,
+  Text,
+  Image,
+  View,
+  Alert,
+  TouchableNativeFeedback,
+  Button,
+  Platform,
+  Dimensions,
+} from "react-native";
+import { useDimensions, useDeviceOrientation , useWindowDimensions} from "@react-native-community/hooks";
+import { SafeAreaView } from "react-native-safe-area-context";
+const { width, height } = useWindowDimensions();
 
 export default function App() {
+  console.log(useDimensions());
+  console.log(useDeviceOrientation());
+  console.log(useWindowDimensions());
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView style={styles.container}>
+      <View style={{ backgroundColor: "blue" ,
+        width: "100%",
+        height: "30%", 
+      }}>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    paddingTop: Platform.OS === "android" ? 25 : 0,
   },
 });
